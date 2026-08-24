@@ -476,6 +476,26 @@
             margin-bottom: 1.5rem;
         }
 
+        /* ---------- Registration closed panel ---------- */
+        .registration-closed {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-top: 2px solid var(--accent);
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        .registration-closed h3 {
+            font-size: 1.25rem;
+            color: var(--text);
+            margin-bottom: 0.85rem;
+        }
+
+        .registration-closed p {
+            color: var(--text-muted);
+            margin-bottom: 1.75rem;
+        }
+
         /* ---------- Form controls ---------- */
         .register form {
             background: var(--bg-elevated) !important;
@@ -958,13 +978,33 @@
             
             <div class="registration-form-container" style="max-width: 600px; margin: 0 auto;">
                 <p style="text-align: center; margin-bottom: 2rem; color: var(--text-muted);">
-                    Register below. Dates and venue will be announced on our Discord, and we will email you with the details and payment information.
+                    Dates and venue will be announced on our Discord. Registration opens after that, and we will email you with the details and payment information.
                 </p>
                 
-                <!-- Form connected to Formspree -->
+                <div class="registration-closed">
+                    <h3>Registration opens soon</h3>
+                    <p>Registration is not open yet. Announcements go out on our Discord first &ndash; join to hear the moment it opens.</p>
+                    <a href="https://discord.gg/u8Ttp8frqU" class="btn-primary" target="_blank" rel="noopener">Join Discord</a>
+                </div>
+
+                <!-- ============================================================
+                     REGISTRATION FORM - CURRENTLY DISABLED
+
+                     TO RE-ENABLE: delete the two marker lines that wrap the
+                     form below (they both say REMOVE THIS LINE TO RE-ENABLE),
+                     then delete the .registration-closed panel above.
+
+                     Nothing else needs changing: the Formspree endpoint
+                     (f/mvgwaloj), the _subject / _next / _gotcha fields, every
+                     input and the required consent checkbox are preserved
+                     verbatim inside the comment.
+
+                     While commented out the form is not in the DOM at all, so
+                     no submission to Formspree is possible.
+                     ============================================================ -->
+                <!-- FORM DISABLED - REMOVE THIS LINE TO RE-ENABLE
                 <form action="https://formspree.io/f/mvgwaloj" method="POST" style="background: var(--bg-elevated); padding: 2rem; border-radius: 0; border: 1px solid var(--border);">
 
-                    <!-- Formspree helpers -->
                     <input type="hidden" name="_subject" value="QL City LAN registration">
                     <input type="hidden" name="_next" value="https://www.citylanseries.com/thank-you.html">
                     <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -1060,6 +1100,8 @@
                         Submit Registration
                     </button>
                 </form>
+                     END DISABLED FORM - REMOVE THIS LINE TO RE-ENABLE -->
+
                 
                 <p style="text-align: center; margin-top: 2rem; color: var(--text-faint); font-size: 0.85rem;">
                     By registering, you agree to the event rules (<a href="https://discord.gg/u8Ttp8frqU" target="_blank" rel="noopener" style="color: var(--text-muted);">#lan-rules on our Discord</a>). Registering does not by itself guarantee a slot: places are generally allocated on a first-come, first-served basis, and the organizers reserve the right to accept, refuse or cancel any registration, and to remove participants who violate the rules. Event details may change; any refunds follow the posted policy.
@@ -1111,7 +1153,7 @@
                 
                 <div class="faq-item" style="margin-bottom: 2rem;">
                     <h3 style="margin-bottom: 0.5rem;">Where do I sign up?</h3>
-                    <p style="color: var(--text-muted);">Use the registration form on the <a href="#register" style="color: var(--accent);">Register</a> section of this page. Status updates will be posted in Discord.</p>
+                    <p style="color: var(--text-muted);">Registration is not open yet. It opens soon, and we announce it on our <a href="https://discord.gg/u8Ttp8frqU" target="_blank" rel="noopener" style="color: var(--accent);">Discord</a> first.</p>
                 </div>
                 
                 <div class="faq-item" style="margin-bottom: 2rem;">
@@ -1166,8 +1208,8 @@
                 </div>
                 <div class="step">
                     <div class="step-number">3</div>
-                    <h3>Register</h3>
-                    <p>Fill in the registration form on this page with all required information</p>
+                    <h3>Watch for registration</h3>
+                    <p>Registration opens soon &ndash; we announce it in Discord before it goes live</p>
                 </div>
             </div>
             
