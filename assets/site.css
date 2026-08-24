@@ -67,6 +67,7 @@ img {
 /* ---------- Navigation (shared by every page) ---------- */
 
 nav {
+    position: relative;
     background: var(--bg);
     border-bottom: 1px solid var(--border);
     padding: 1rem 0;
@@ -226,5 +227,76 @@ footer {
 
     section {
         padding: 3.5rem 0;
+    }
+}
+
+/* ---------- Mobile navigation (shared by every page with a nav) ---------- */
+
+.mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: 0;
+}
+
+.mobile-menu-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--text);
+}
+
+@media (max-width: 768px) {
+    .nav-logo {
+        font-size: 1.05rem;
+        letter-spacing: 1px;
+        white-space: nowrap;
+    }
+
+    .mobile-menu-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.25s ease;
+    }
+
+    .nav-links.active {
+        max-height: 460px;
+    }
+
+    .nav-links li {
+        width: 100%;
+        border-top: 1px solid var(--border);
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 0.9rem 1.25rem;
+        border-bottom: none;
+    }
+
+    .nav-links a.active {
+        color: var(--accent-bright);
+    }
+
+    .discord-btn {
+        display: block;
+        width: 100%;
     }
 }

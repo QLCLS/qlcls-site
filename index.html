@@ -30,6 +30,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Barlow:wght@400;500&display=swap&subset=latin" rel="stylesheet">
     <link rel="stylesheet" href="assets/site.css">
+    <script src="assets/site.js" defer></script>
 
     <style>
         /* ---------- Navigation ---------- */
@@ -43,22 +44,6 @@
 
         nav.scrolled {
             padding: 0.5rem 0;
-        }
-
-        /* Mobile menu */
-        .mobile-menu-toggle {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-            padding: 4px;
-        }
-
-        .mobile-menu-toggle span {
-            width: 24px;
-            height: 2px;
-            background: var(--text);
-            transition: background 0.15s;
         }
 
         /* ---------- Hero ---------- */
@@ -702,41 +687,6 @@
 
         /* ---------- Responsive ---------- */
         @media (max-width: 768px) {
-            .mobile-menu-toggle {
-                display: flex;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 60px;
-                left: 0;
-                right: 0;
-                background: var(--bg);
-                border-bottom: 1px solid var(--border);
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0;
-                padding: 0;
-                max-height: 0;
-                overflow: hidden;
-                transition: max-height 0.25s ease;
-            }
-
-            .nav-links.active {
-                max-height: 420px;
-            }
-
-            .nav-links li {
-                width: 100%;
-                border-top: 1px solid var(--border);
-            }
-
-            .nav-links a {
-                display: block;
-                padding: 0.9rem 1.25rem;
-                border-bottom: none;
-            }
-
             .hero h1 {
                 font-size: 2.75rem;
                 letter-spacing: 1px;
@@ -782,11 +732,11 @@
     <nav id="navbar">
         <div class="nav-container">
             <a href="/" class="nav-logo">QL CITY LAN SERIES</a>
-            <div class="mobile-menu-toggle" id="mobileMenu">
+            <button class="mobile-menu-toggle" id="mobileMenu" type="button" aria-label="Toggle navigation" aria-controls="navLinks">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#events">Events</a></li>
                 <li><a href="#venue">Venue</a></li>
@@ -1253,24 +1203,6 @@
     </footer>
 
     <script>
-        // Navigation scroll effect
-        window.addEventListener('scroll', function() {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
-
-        // Mobile menu toggle
-        const mobileMenu = document.getElementById('mobileMenu');
-        const navLinks = document.getElementById('navLinks');
-        
-        mobileMenu.addEventListener('click', function() {
-            navLinks.classList.toggle('active');
-        });
-
         // Smooth scroll for navigation links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
@@ -1282,7 +1214,7 @@
                         block: 'start'
                     });
                     // Close mobile menu if open
-                    navLinks.classList.remove('active');
+                    document.getElementById('navLinks').classList.remove('active');
                 }
             });
         });

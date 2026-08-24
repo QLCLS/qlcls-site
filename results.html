@@ -13,6 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Barlow:wght@400;500&display=swap&subset=latin" rel="stylesheet">
     <link rel="stylesheet" href="assets/site.css">
+    <script src="assets/site.js" defer></script>
 
     <style>
         /* ---------- Navigation ---------- */
@@ -369,11 +370,19 @@
     <!-- Navigation -->
     <nav>
         <div class="nav-container">
-            <a href="index.html" class="nav-logo">QL CITY LAN SERIES</a>
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="index.html#events">Events</a></li>
+            <a href="/" class="nav-logo">QL CITY LAN SERIES</a>
+            <button class="mobile-menu-toggle" id="mobileMenu" type="button" aria-label="Toggle navigation" aria-controls="navLinks">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/#events">Events</a></li>
+                <li><a href="/#venue">Venue</a></li>
+                <li><a href="/#register">Register</a></li>
+                <li><a href="/#faq">FAQ</a></li>
                 <li><a href="results.html" class="active">Results</a></li>
+                <li><a href="/#sponsors">Partners</a></li>
                 <li><a href="https://discord.gg/u8Ttp8frqU" class="discord-btn" target="_blank">Join Discord</a></li>
             </ul>
         </div>
