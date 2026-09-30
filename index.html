@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>QL City LAN 2027 | 18-21 March 2027, Łódź, Poland</title>
-    <meta name="description" content="Premier Quake Live LAN event in Europe. CTF &amp; Duel tournaments, Prizes, FUN. Next edition: QL City LAN 2027, 18-21 March 2027 at BaseStack Łódź, Poland. Signups open 1 October 2026.">
+    <meta name="description" content="Premier Quake Live LAN event in Europe. CTF &amp; Duel tournaments, Prizes, FUN. Next edition: QL City LAN 2027, 18-21 March 2027 at BaseStack Łódź, Poland. Registration is open.">
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.citylanseries.com/">
     <meta property="og:title" content="QL City LAN 2027 | 18-21 March, Łódź, Poland">
-    <meta property="og:description" content="Premier Quake Live LAN event in Europe. CTF &amp; Duel tournaments, Prizes, FUN. Next edition: QL City LAN 2027, 18-21 March 2027 at BaseStack Łódź, Poland. Signups open 1 October 2026.">
+    <meta property="og:description" content="Premier Quake Live LAN event in Europe. CTF &amp; Duel tournaments, Prizes, FUN. Next edition: QL City LAN 2027, 18-21 March 2027 at BaseStack Łódź, Poland. Registration is open.">
     <meta property="og:image" content="https://www.citylanseries.com/qlcls-og.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -20,7 +20,7 @@
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://www.citylanseries.com/">
     <meta property="twitter:title" content="QL City LAN 2027 | 18-21 March, Łódź, Poland">
-    <meta property="twitter:description" content="Premier Quake Live LAN event in Europe. CTF &amp; Duel tournaments, Prizes, FUN. Next edition: QL City LAN 2027, 18-21 March 2027 at BaseStack Łódź, Poland. Signups open 1 October 2026.">
+    <meta property="twitter:description" content="Premier Quake Live LAN event in Europe. CTF &amp; Duel tournaments, Prizes, FUN. Next edition: QL City LAN 2027, 18-21 March 2027 at BaseStack Łódź, Poland. Registration is open.">
     <meta property="twitter:image" content="https://www.citylanseries.com/qlcls-og.jpg">
 
     <link rel="icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48">
@@ -518,14 +518,73 @@
             margin-bottom: 1.75rem;
         }
 
-        /* ---------- Form controls ---------- */
-        .register form {
-            background: var(--bg-elevated) !important;
-            border: 1px solid var(--border) !important;
-            border-radius: 0 !important;
+        /* ---------- Registration info (fees, requirement) ---------- */
+        .registration-info {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-top: 2px solid var(--accent);
+            padding: 2rem;
+            margin-bottom: 2rem;
         }
 
-        .register .field-label {
+        .registration-info h3 {
+            font-size: 1rem;
+            color: var(--text);
+            margin-bottom: 0.75rem;
+        }
+
+        .registration-info p {
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .registration-info p:last-child {
+            margin-bottom: 0;
+        }
+
+        .fee-list {
+            list-style: none;
+            margin-bottom: 1.75rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .fee-list li {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        .fee-list strong {
+            font-family: var(--font-display);
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--text);
+        }
+
+        .register .registration-closed {
+            margin-bottom: 2rem;
+        }
+
+        /* ---------- Form controls ---------- */
+        .reg-form {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            padding: 2rem;
+        }
+
+        .reg-form .form-field {
+            margin-bottom: 1.5rem;
+            border: 0;
+            min-width: 0;
+        }
+
+        .reg-form .field-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            padding: 0;
             font-family: var(--font-display);
             font-size: 0.78rem;
             font-weight: 600;
@@ -534,65 +593,120 @@
             color: var(--text-faint);
         }
 
-        /* option and consent labels stay body copy - they are sentences */
-        .register label:not(.field-label),
-        .register label:not(.field-label) span {
-            font-family: var(--font-body);
-            font-weight: 400;
-            text-transform: none;
-            letter-spacing: 0;
+        .reg-form .choice {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.3rem 0;
+            cursor: pointer;
             color: var(--text-muted);
         }
 
-        .register input[type="text"],
-        .register input[type="email"],
-        .register select,
-        .register textarea {
+        .reg-form .choice input {
+            margin-top: 0.3rem;
+            flex-shrink: 0;
+        }
+
+        .reg-form input[type="text"],
+        .reg-form input[type="email"],
+        .reg-form select,
+        .reg-form textarea {
+            width: 100%;
+            padding: 0.75rem;
             font-family: var(--font-body);
             font-size: 1rem;
-            background: var(--bg) !important;
-            border: 1px solid var(--border) !important;
-            border-radius: 0 !important;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 0;
             color: var(--text);
             transition: border-color 0.15s;
         }
 
-        .register input[type="text"]:focus,
-        .register input[type="email"]:focus,
-        .register select:focus,
-        .register textarea:focus {
-            outline: none;
-            border-color: var(--accent) !important;
+        .reg-form textarea {
+            resize: vertical;
         }
 
-        .register input::placeholder,
-        .register textarea::placeholder {
+        .reg-form input[type="text"]:focus,
+        .reg-form input[type="email"]:focus,
+        .reg-form select:focus,
+        .reg-form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .reg-form input::placeholder,
+        .reg-form textarea::placeholder {
             color: var(--text-faint);
         }
 
-        .register input[type="checkbox"] {
+        .reg-form input[type="checkbox"],
+        .reg-form input[type="radio"] {
             accent-color: var(--accent);
             width: 16px;
             height: 16px;
         }
 
-        .register button[type="submit"] {
+        .reg-form .consent-box {
+            padding: 1rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+        }
+
+        .reg-form .consent-note {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 0.75rem;
+            margin-left: 1.75rem;
+        }
+
+        .reg-form a {
+            color: var(--accent-bright);
+        }
+
+        /* invalid state only after a submit attempt (set by site.js) */
+        .reg-form.was-validated :invalid {
+            border-color: var(--accent-bright);
+        }
+
+        .reg-form.was-validated fieldset:has(:invalid) .field-label,
+        .reg-form.was-validated .consent-box:has(:invalid) {
+            color: var(--accent-bright);
+            border-color: var(--accent-bright);
+        }
+
+        .form-error {
+            background: var(--bg);
+            border: 1px solid var(--accent);
+            border-left: 2px solid var(--accent-bright);
+            color: var(--text);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .reg-form button[type="submit"] {
+            width: 100%;
+            padding: 1rem;
             font-family: var(--font-display);
-            font-size: 0.95rem !important;
-            font-weight: 600 !important;
+            font-size: 0.95rem;
+            font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 1px;
-            background: var(--accent) !important;
-            color: var(--text) !important;
-            border: 1px solid var(--accent) !important;
-            border-radius: 0 !important;
+            background: var(--accent);
+            color: var(--text);
+            border: 1px solid var(--accent);
+            border-radius: 0;
             cursor: pointer;
             transition: background 0.15s, border-color 0.15s;
         }
 
-        .register button[type="submit"]:hover {
-            background: var(--accent-bright) !important;
-            border-color: var(--accent-bright) !important;
+        .reg-form button[type="submit"]:hover {
+            background: var(--accent-bright);
+            border-color: var(--accent-bright);
+        }
+
+        .reg-form button[type="submit"]:disabled {
+            opacity: 0.6;
+            cursor: wait;
         }
 
         /* ---------- FAQ ---------- */
@@ -763,6 +877,11 @@
             .sponsor-cta {
                 padding: 1.75rem;
             }
+
+            .reg-form,
+            .registration-info {
+                padding: 1.25rem;
+            }
         }
     </style>
 </head>
@@ -799,7 +918,7 @@
             </div>
             <div class="hero-kicker">European Quake Live LAN</div>
             <h1><span class="line">QL City</span><span class="line">LAN Series</span></h1>
-            <div class="date">CTF and Duel. Next edition: 18-21 March 2027, BaseStack Łódź, Poland. Signups open 1 October 2026.</div>
+            <div class="date">CTF and Duel. Next edition: 18-21 March 2027, BaseStack Łódź, Poland. Registration is open.</div>
             <div class="hero-cta">
                 <a href="https://discord.gg/u8Ttp8frqU" class="btn-primary" target="_blank">Join Discord</a>
                 <a href="#register" class="btn-secondary">Register</a>
@@ -838,9 +957,9 @@
                 <div class="tournament-card ctf">
                     <h3>CTF Tournament</h3>
                     <div class="tournament-info">
-                        <p><strong>Format:</strong> 5v5 Team Draft</p>
-                        <p><strong>Dates:</strong> 18-21 March 2027</p>
-                        <p><strong>Teams:</strong> TBA</p>
+                        <p><strong>Format:</strong> TBA</p>
+                        <p><strong>Dates:</strong> 19-21 March 2027 (16:00 CET start on the 19th)</p>
+                        <p><strong>Players:</strong> <a href="https://discord.gg/u8Ttp8frqU" target="_blank" rel="noopener">Registered players on Discord</a></p>
                     </div>
                     <div class="prize">
                         <p>Prize Pool: TBA</p>
@@ -849,18 +968,20 @@
                 <div class="tournament-card duel">
                     <h3>Duel Tournament</h3>
                     <div class="tournament-info">
-                        <p><strong>Format:</strong> Swiss → Single Elimination</p>
-                        <p><strong>Dates:</strong> 18-21 March 2027</p>
-                        <p><strong>Players:</strong> Open registration</p>
+                        <p><strong>Format:</strong> TBA</p>
+                        <p><strong>Dates:</strong> 18-19 March 2027 (18:00 CET start on the 18th)</p>
+                        <p><strong>Players:</strong> <a href="https://discord.gg/u8Ttp8frqU" target="_blank" rel="noopener">Registered players on Discord</a></p>
                     </div>
                     <div class="prize">
                         <p>Prize Pool: TBA</p>
                     </div>
                 </div>
             </div>
-            
+
+            <p style="text-align: center; margin-top: 1.5rem; color: var(--text-muted);">Player list is updated weekly on Discord.</p>
+
             <div style="text-align: center; margin-top: 3rem;">
-               <a href="#register" class="btn-register">Register Now</a>
+               <a href="#register" class="btn-primary">Register Now</a>
             </div>
         </div>
     </section>
@@ -886,9 +1007,6 @@
                     </ul>
                     
                     <p>Every seat is tournament-ready: 240Hz monitors and RTX 3060 PCs throughout.</p>
-                    
-                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 1.5rem;">Our 2025 and 2026 editions were hosted at 1337 Camp Gaming House in <a href="https://maps.app.goo.gl/oVo62Sbc9gaxUQid9" target="_blank" style="color: var(--accent);">Waiblingen, near Stuttgart</a>.</p>
-                    
                     <a href="https://discord.gg/u8Ttp8frqU" class="btn-secondary" target="_blank">Venue Updates on Discord</a>
                 </div>
                 <div class="venue-image">
@@ -916,6 +1034,7 @@
                         <li>🏆 CTF: Team ion</li>
                         <li>🏆 Duel: iceman</li>
                         <li>40 participants</li>
+                        <li><a href="results.html#prague2024" style="color: var(--accent);">Full results</a></li>
                     </ul>
                 </div>
                 <div class="legacy-card">
@@ -925,6 +1044,7 @@
                         <li>🏆 CTF: WALLSNACKERS</li>
                         <li>🏆 Duel: dem0n</li>
                         <li>40 participants</li>
+                        <li><a href="results.html#stuttgart2025" style="color: var(--accent);">Full results</a></li>
                     </ul>
                 </div>
                 <div class="legacy-card">
@@ -933,7 +1053,8 @@
                     <ul class="champions-list">
                         <li>🏆 CTF: Rapid Escape Division</li>
                         <li>🏆 Duel: Needy</li>
-                        <li><a href="results.html" style="color: var(--accent);">Full results</a></li>
+                        <li>47 participants</li>
+                        <li><a href="results.html#stuttgart2026" style="color: var(--accent);">Full results</a></li>
                     </ul>
                 </div>
             </div>
@@ -941,7 +1062,7 @@
             <div class="benefits-grid">
                 <div class="testimonial">
                     <p>"Organized by players, for players. The QL City LAN Series brings together the European Quake Live community for an unforgettable weekend of competition and fun."</p>
-                    <div class="testimonial-author">— The Organizers</div>
+                    <div class="testimonial-author">The Organizers</div>
                 </div>
                 <div class="benefit-card">
                     <h3>Community Quake at its peak</h3>
@@ -1008,71 +1129,67 @@
             
             <div class="registration-form-container" style="max-width: 600px; margin: 0 auto;">
                 <p style="text-align: center; margin-bottom: 2rem; color: var(--text-muted);">
-                    Dates and venue are confirmed: 18-21 March 2027 at BaseStack Łódź, Poland. Registration opens on 1 October 2026, and we will email you with the details and payment information.
+                    Registration is open for QL City LAN 2027: 18-21 March 2027 at BaseStack Łódź, Poland.
                 </p>
-                
-                <div class="registration-closed">
-                    <h3>Registration opens 1 October 2026</h3>
-                    <p>Registration is not open yet. It opens on 1 October 2026 &ndash; join our Discord to hear the moment it goes live.</p>
-                    <a href="https://discord.gg/u8Ttp8frqU" class="btn-primary" target="_blank" rel="noopener">Join Discord</a>
+
+                <div class="registration-info">
+                    <h3>Entry fees</h3>
+                    <ul class="fee-list">
+                        <li><span>Duel only</span><strong>EUR 125</strong></li>
+                        <li><span>CTF only</span><strong>EUR 160</strong></li>
+                        <li><span>Duel + CTF</span><strong>EUR 160</strong></li>
+                    </ul>
+                    <h3>Skill requirement</h3>
+                    <p>Join our Discord server to find out details. For CTF there is a minimal threshold of knowledge and experience needed (nr. of games on HOQ pickup and organizer assessment).</p>
+                    <p>Details and payment information will follow by email.</p>
+                    <p>Player list is updated weekly on Discord.</p>
                 </div>
 
-                <!-- ============================================================
-                     REGISTRATION FORM - CURRENTLY DISABLED
+                <noscript>
+                    <div class="registration-closed">
+                        <h3>The form needs JavaScript</h3>
+                        <p>If the registration form does not work in your browser, register via our Discord instead.</p>
+                        <a href="https://discord.gg/u8Ttp8frqU" class="btn-primary" target="_blank" rel="noopener">Register via Discord</a>
+                    </div>
+                </noscript>
 
-                     TO RE-ENABLE: delete the two marker lines that wrap the
-                     form below (they both say REMOVE THIS LINE TO RE-ENABLE),
-                     then delete the .registration-closed panel above.
-
-                     Nothing else needs changing: the Formspree endpoint
-                     (f/mvgwaloj), the _subject / _next / _gotcha fields, every
-                     input and the required consent checkbox are preserved
-                     verbatim inside the comment.
-
-                     While commented out the form is not in the DOM at all, so
-                     no submission to Formspree is possible.
-                     ============================================================ -->
-                <!-- FORM DISABLED - REMOVE THIS LINE TO RE-ENABLE
-                <form action="https://formspree.io/f/mvgwaloj" method="POST" style="background: var(--bg-elevated); padding: 2rem; border-radius: 0; border: 1px solid var(--border);">
+                <!-- Submitted by assets/site.js (fetch). The endpoint is assembled
+                     there and is deliberately not in this markup. The form stays
+                     hidden until the script reveals it. -->
+                <form id="registration-form" class="reg-form" novalidate hidden>
 
                     <input type="hidden" name="_subject" value="QL City LAN registration">
-                    <input type="hidden" name="_next" value="https://www.citylanseries.com/thank-you.html">
                     <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-                    
-                    <div style="margin-bottom: 1.5rem;">
-                        <label class="field-label" for="ingame-name" style="display: block; margin-bottom: 0.5rem; ">In-Game Name *</label>
-                        <input type="text" id="ingame-name" name="ingame_name" required style="width: 100%; padding: 0.75rem; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 0; color: white;">
+                    <div class="form-field">
+                        <label class="field-label" for="ingame-name">In-Game Name *</label>
+                        <input type="text" id="ingame-name" name="ingame_name" required autocomplete="nickname">
                     </div>
-                    
-                    <div style="margin-bottom: 1.5rem;">
-                        <label class="field-label" for="email" style="display: block; margin-bottom: 0.5rem; ">Email *</label>
-                        <input type="email" id="email" name="email" required style="width: 100%; padding: 0.75rem; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 0; color: white;">
+
+                    <div class="form-field">
+                        <label class="field-label" for="email">Email *</label>
+                        <input type="email" id="email" name="email" required autocomplete="email">
                     </div>
-                    
-                    <div style="margin-bottom: 1.5rem;">
-                        <label class="field-label" for="room-type" style="display: block; margin-bottom: 0.5rem; ">Preferred Room Type</label>
-                        <select id="room-type" name="room_type" style="width: 100%; padding: 0.75rem; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 0; color: white; background-color: var(--bg-elevated);">
-                            <option value="">Select room type</option>
-                            <option value="single">Single</option>
-                            <option value="double">Double</option>
-                            <option value="triple">Triple</option>
-                            <option value="5-person">5-Person</option>
-                            <option value="7-person">7-Person</option>
-                            <option value="pc-only">PC Rent Only</option>
-                            <option value="undecided">Not sure yet</option>
-                        </select>
-                        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">Room options and prices depend on the venue and are announced with the event. This is an indication of preference only.</p>
-                    </div>
-                    
-                    <div style="margin-bottom: 1.5rem;">
-                        <label class="field-label" for="roommates" style="display: block; margin-bottom: 0.5rem; ">Preferred Roommates (for group rooms)</label>
-                        <input type="text" id="roommates" name="roommates" placeholder="Leave blank for single room" style="width: 100%; padding: 0.75rem; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 0; color: white;">
-                    </div>
-                    
-                    <div style="margin-bottom: 1.5rem;">
-                        <label class="field-label" for="shirt-size" style="display: block; margin-bottom: 0.5rem; ">T-Shirt Size *</label>
-                        <select id="shirt-size" name="shirt_size" required style="width: 100%; padding: 0.75rem; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 0; color: white; background-color: var(--bg-elevated);">
+
+                    <fieldset class="form-field">
+                        <legend class="field-label">Tournament *</legend>
+                        <label class="choice">
+                            <input type="radio" name="tournament" value="Duel only (EUR 125)" required>
+                            <span>Duel only (EUR 125)</span>
+                        </label>
+                        <label class="choice">
+                            <input type="radio" name="tournament" value="CTF only (EUR 160)">
+                            <span>CTF only (EUR 160)</span>
+                        </label>
+                        <label class="choice">
+                            <input type="radio" name="tournament" value="Duel + CTF (EUR 160)">
+                            <span>Duel + CTF (EUR 160)</span>
+                        </label>
+                    </fieldset>
+
+                    <div class="form-field">
+                        <label class="field-label" for="shirt-size">T-Shirt Size *</label>
+                        <select id="shirt-size" name="shirt_size" required>
                             <option value="">Select size</option>
                             <option value="XS">XS</option>
                             <option value="S">S</option>
@@ -1083,54 +1200,39 @@
                             <option value="XXXL">XXXL</option>
                         </select>
                     </div>
-                    
-                    <div style="margin-bottom: 1.5rem;">
-                        <label class="field-label" style="display: block; margin-bottom: 0.5rem; ">For Shirt Design</label>
-                        <input type="text" name="player_model" placeholder="Player model (Doom, Sarge, etc.)" style="width: 100%; padding: 0.75rem; margin-bottom: 0.5rem; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 0; color: white;">
-                        <input type="text" name="country" placeholder="Country" style="width: 100%; padding: 0.75rem; margin-bottom: 0.5rem; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 0; color: white;">
-                        <input type="text" name="favorite_weapon" placeholder="Favorite weapon" style="width: 100%; padding: 0.75rem; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 0; color: white;">
-                    </div>
-                    
-                    <div style="margin-bottom: 1.5rem;">
-                        <label class="field-label" style="display: block; margin-bottom: 0.5rem; ">Which events will you play? *</label>
-                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                            <label style="display: flex; align-items: center; cursor: pointer;">
-                                <input type="checkbox" name="events" value="CTF" style="margin-right: 0.5rem;">
-                                <span>CTF Tournament</span>
-                            </label>
-                            <label style="display: flex; align-items: center; cursor: pointer;">
-                                <input type="checkbox" name="events" value="Duel" style="margin-right: 0.5rem;">
-                                <span>Duel Tournament</span>
-                            </label>
-                        </div>
-                    </div>
-                    
-                    <div style="margin-bottom: 1.5rem;">
-                        <label class="field-label" style="display: block; margin-bottom: 0.5rem; ">Media Preference</label>
-                        <label style="display: flex; align-items: flex-start; cursor: pointer; color: var(--text-muted);">
-                            <input type="checkbox" name="media_low_profile" value="yes" style="margin-right: 0.75rem; margin-top: 0.35rem; flex-shrink: 0;">
+
+                    <fieldset class="form-field">
+                        <legend class="field-label">Media Preference</legend>
+                        <label class="choice">
+                            <input type="checkbox" name="media_low_profile" value="yes">
                             <span>I would rather not be featured in close-up photos or on stream where that can reasonably be avoided.</span>
                         </label>
-                    </div>
-                    
-                    <div style="margin-bottom: 1.5rem;">
-                        <label class="field-label" for="comments" style="display: block; margin-bottom: 0.5rem; ">Additional Comments</label>
-                        <textarea id="comments" name="comments" rows="3" style="width: 100%; padding: 0.75rem; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 0; color: white; resize: vertical;"></textarea>
-                    </div>
-                    
-                    <div style="margin-bottom: 1.5rem; padding: 1rem; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 0;">
-                        <label for="media-consent" style="display: flex; align-items: flex-start; cursor: pointer;">
-                            <input type="checkbox" id="media-consent" name="media_consent" value="yes" required style="margin-right: 0.75rem; margin-top: 0.35rem; flex-shrink: 0;">
-                            <span>I agree that my nickname and photos/videos of me from the event may be used on this website, our Discord, and event media (streams, VODs, results). *</span>
-                        </label>
-                        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.75rem; margin-left: 1.9rem;">See our <a href="privacy.html" style="color: var(--accent);">Privacy Notice</a> for what we collect, how long we keep it, and how to ask for something to be removed.</p>
+                    </fieldset>
+
+                    <div class="form-field">
+                        <label class="field-label" for="comments">Additional Comments</label>
+                        <textarea id="comments" name="comments" rows="3"></textarea>
                     </div>
 
-                    <button type="submit" style="width: 100%; padding: 1rem; background: linear-gradient(90deg, var(--accent), var(--accent)); color: white; border: none; border-radius: 0; font-weight: bold; font-size: 1.1rem; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s;">
-                        Submit Registration
-                    </button>
+                    <div class="form-field consent-box">
+                        <label class="choice" for="media-consent">
+                            <input type="checkbox" id="media-consent" name="media_consent" value="yes" required>
+                            <span>I agree that my nickname and photos/videos of me from the event may be used on this website, our Discord, and event media (streams, VODs, results). *</span>
+                        </label>
+                        <p class="consent-note">See our <a href="privacy.html">Privacy Notice</a> for what we collect, how long we keep it, and how to ask for something to be removed.</p>
+                    </div>
+
+                    <div class="form-field consent-box">
+                        <label class="choice" for="rules-accept">
+                            <input type="checkbox" id="rules-accept" name="rules_accept" value="yes" required>
+                            <span>I have read and accept the <a href="https://discord.gg/u8Ttp8frqU" target="_blank" rel="noopener">LAN rules</a> (#lan-rules on our Discord). *</span>
+                        </label>
+                    </div>
+
+                    <p class="form-error" id="registration-error" role="alert" hidden></p>
+
+                    <button type="submit">Submit Registration</button>
                 </form>
-                     END DISABLED FORM - REMOVE THIS LINE TO RE-ENABLE -->
 
                 
                 <p style="text-align: center; margin-top: 2rem; color: var(--text-faint); font-size: 0.85rem;">
@@ -1153,7 +1255,7 @@
             <div class="faq-grid" style="max-width: 900px; margin: 0 auto;">
                 <div class="faq-item" style="margin-bottom: 2rem;">
                     <h3 style="margin-bottom: 0.5rem;">When and where is the event?</h3>
-                    <p style="color: var(--text-muted);">QL City LAN 2027 takes place on 18-21 March 2027 at BaseStack Łódź (Rewolucji 1905 roku 45, 90-215 Łódź, Poland). Signups open 1 October 2026.</p>
+                    <p style="color: var(--text-muted);">QL City LAN 2027 takes place on 18-21 March 2027 at BaseStack Łódź (Rewolucji 1905 roku 45, 90-215 Łódź, Poland). Registration is open.</p>
                 </div>
                 
                 <div class="faq-item" style="margin-bottom: 2rem;">
@@ -1183,7 +1285,7 @@
                 
                 <div class="faq-item" style="margin-bottom: 2rem;">
                     <h3 style="margin-bottom: 0.5rem;">Where do I sign up?</h3>
-                    <p style="color: var(--text-muted);">Registration is not open yet. It opens on 1 October 2026, and we announce it on our <a href="https://discord.gg/u8Ttp8frqU" target="_blank" rel="noopener" style="color: var(--accent);">Discord</a> first.</p>
+                    <p style="color: var(--text-muted);">Registration is open. Use the <a href="#register" style="color: var(--accent);">registration form</a> on this page. If the form does not work for you, register via our <a href="https://discord.gg/u8Ttp8frqU" target="_blank" rel="noopener" style="color: var(--accent);">Discord</a>.</p>
                 </div>
                 
                 <div class="faq-item" style="margin-bottom: 2rem;">
@@ -1198,7 +1300,7 @@
                 
                 <div class="faq-item" style="margin-bottom: 2rem;">
                     <h3 style="margin-bottom: 0.5rem;">What's the skill level requirement?</h3>
-                    <p style="color: var(--text-muted);">Join our Discord server to find out details. For CTF there is a minimal threshold of knowledge and experience needed (nr. of games on HOQ pickup and organizer assesment).</p>
+                    <p style="color: var(--text-muted);">Join our Discord server to find out details. For CTF there is a minimal threshold of knowledge and experience needed (nr. of games on HOQ pickup and organizer assessment).</p>
                 </div>
                 
                 <div class="faq-item" style="margin-bottom: 2rem;">
@@ -1238,8 +1340,8 @@
                 </div>
                 <div class="step">
                     <div class="step-number">3</div>
-                    <h3>Watch for registration</h3>
-                    <p>Registration opens 1 October 2026 &ndash; we announce it in Discord before it goes live</p>
+                    <h3>Register</h3>
+                    <p>Registration is open. Fill in the <a href="#register">registration form</a> above, and we will email you the details and payment information</p>
                 </div>
             </div>
             

@@ -397,9 +397,9 @@
     <!-- Event Selector -->
     <div class="container">
         <div class="event-selector">
-            <button class="event-btn active" onclick="showEvent(event, 'stuttgart2026')">Stuttgart 2026</button>
-            <button class="event-btn" onclick="showEvent(event, 'stuttgart2025')">Stuttgart 2025</button>
-            <button class="event-btn" onclick="showEvent(event, 'prague2024')">Prague 2024</button>
+            <button class="event-btn active" data-event="stuttgart2026" onclick="showEvent(event, 'stuttgart2026')">Stuttgart 2026</button>
+            <button class="event-btn" data-event="stuttgart2025" onclick="showEvent(event, 'stuttgart2025')">Stuttgart 2025</button>
+            <button class="event-btn" data-event="prague2024" onclick="showEvent(event, 'prague2024')">Prague 2024</button>
         </div>
     </div>
 
@@ -699,6 +699,18 @@
                 evt.currentTarget.classList.add('active');
             }
         }
+
+        // Open the tab named in the URL hash (results.html#prague2024),
+        // so the homepage "Full results" links land on the right edition.
+        function showEventFromHash() {
+            const id = window.location.hash.slice(1);
+            const btn = id && document.querySelector('.event-btn[data-event="' + id + '"]');
+            if (!btn) return;
+            showEvent({ currentTarget: btn }, id);
+        }
+
+        showEventFromHash();
+        window.addEventListener('hashchange', showEventFromHash);
     </script>
 </body>
 </html>
